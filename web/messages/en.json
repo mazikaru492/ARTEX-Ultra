@@ -3487,7 +3487,7 @@
         "label": "Local model gateway",
         "hint": "Choose a detected local router, or add any OpenAI/Anthropic-compatible endpoint below.",
         "detected": "Detected · {n} models",
-        "customHint": "Green means the loopback port answered. CC Switch/CCR may need their own key; Magpie uses group/<id> as the model.",
+        "customHint": "Green means the loopback port answered. CC Switch/CCR may need their own key; Magpie uses group/'<id>' as the model.",
         "loadFailed": "Gateway discovery failed: {msg}"
       }
     },
@@ -4179,5 +4179,8 @@
     "time": "Time",
     "empty": "No decisions recorded yet.",
     "saved": "Runtime policy saved."
+  },
+  "dateRangePicker": {
+    "selectDate": "Select date"
   }
 }

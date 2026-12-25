@@ -3487,7 +3487,7 @@
         "label": "Gateway local de modelos",
         "hint": "Elige un router local detectado o escribe abajo cualquier endpoint compatible con OpenAI/Anthropic.",
         "detected": "Detectado · {n} modelos",
-        "customHint": "El verde indica que el puerto local respondió. CC Switch/CCR pueden requerir su propia clave; Magpie usa group/<id> como modelo.",
+        "customHint": "El verde indica que el puerto local respondió. CC Switch/CCR pueden requerir su propia clave; Magpie usa group/'<id>' como modelo.",
         "loadFailed": "Error al detectar gateways: {msg}"
       }
     },
@@ -4179,5 +4179,8 @@
     "time": "Hora",
     "empty": "Aún no hay decisiones registradas.",
     "saved": "Política de ejecución guardada."
+  },
+  "dateRangePicker": {
+    "selectDate": "Seleccionar fecha"
   }
 }

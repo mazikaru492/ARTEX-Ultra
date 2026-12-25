@@ -1,0 +1,8 @@
+# このフォークをソースからビルドした Linux バイナリで起動します。
+# 先に README.ja.md の「クイックスタート」のビルドを実行してください。
+services:
+  artex:
+    image: artex-ultra:local
+    build:
+      context: .
+      dockerfile: Dockerfile

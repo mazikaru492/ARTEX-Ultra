@@ -2,7 +2,7 @@
 
 # 🛡️ ARTEX Ultra
 
-### 自律型ペネトレーションテスト · 自己防衛ランタイム · 全行程の監査
+### 自律型ペネトレーションテスト · 自己防衛ランタイム · 全工程の監査
 
 **自らを防御するセキュリティエージェント基盤**（Go バックエンド + Next.js フロントエンド）: LLM マルチエージェントのペネトレーションテストに、すべてのツール呼び出しを説明・監査するポリシーゲートを重ねました。
 
@@ -14,7 +14,7 @@
 
 <br>
 
-日本語 · [English](README.md) · [한국어](README.ko.md) · [中文](README.zh.md) · [Español](README.es.md)
+日本語 · [English](README.en.md) · [한국어](README.ko.md) · [中文](README.zh.md) · [Español](README.es.md)
 
 <sub>
 
@@ -34,7 +34,9 @@
 
 ---
 
-UI と生成される出力はデフォルトで英語になっており、**設定（システム → 設定 → 表示言語）で韓国語・中国語・スペイン語・日本語に切り替えられます。** 言語を変えると、エージェントが生成するレポート・要約・チャット応答の言語も一緒に変わります。
+このフォークでは、**画面の初期表示と、新しく生成するレポート・要約・チャット応答の既定言語を日本語にしています。** 「システム → システム設定 → 表示言語」で英語・韓国語・中国語・スペイン語にも切り替えられます。既存のブラウザー設定やサーバーに保存済みの出力言語は引き継ぐため、更新後も別の言語が表示される場合は、この画面で「日本語」を選択してください。
+
+日本語での設定方法と対応範囲は [日本語利用ガイド](docs/japanese.md) を参照してください。
 
 ---
 
@@ -52,11 +54,11 @@ UI と生成される出力はデフォルトで英語になっており、**設
 
 ---
 
-> **このリポジトリは、中国発のオープンソースプロジェクト [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX)（AGPL-3.0 · 上流リポジトリは現在アクセス不可、2026-10 確認）を、世界中のユーザーやチームがそのまま採用できるようにローカライズした版です。** エージェントの意思決定性能を保つため、内部の推論プロンプトは原語のまま維持し、ユーザー向けの出力（検出結果・要約・レポート・チャット応答）だけを選択した言語（デフォルトは英語）に強制します。その理由は下記の[「なぜグローバル版なのか」](#なぜグローバル版なのか)で説明します。
+> **このリポジトリは、中国発のオープンソースプロジェクト [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX)（AGPL-3.0 · 上流リポジトリは現在アクセス不可、2026-10 確認）を、世界中のユーザーやチームがそのまま採用できるようにローカライズした版です。** エージェントの意思決定性能を保つため、内部の推論プロンプトは原語のまま維持し、ユーザー向けの出力（検出結果・要約・レポート・チャット応答）だけを選択した言語（デフォルトは日本語）に強制します。その理由は下記の[「なぜグローバル版なのか」](#なぜグローバル版なのか)で説明します。
 
 ARTEX は、LLM が駆動する複数のエージェントが自律的にペネトレーションテストを進めるシステムです。エージェントは **自分で目標を分解し、実際のツールを実行し、発見した資産と脆弱性をグラフに積み上げていきます。** Go の単一バイナリに Next.js フロントエンドが埋め込まれており、すべてのデータは PostgreSQL に保存されます。
 
-> **この版の言語についての注記。** このフォークは、製品を 5 つの言語 — **英語（デフォルト）、韓国語、中国語、スペイン語、日本語** — で利用できるようにし、設定で選べるようにしました。ユーザー向けの出力は選択した言語に強制される一方、エージェントの内部推論プロンプトはベンチマークされた性能を保つために原語のまま維持されます。出力言語が小さなコード固定のディレクティブによってどのように強制されるかは[設定](#設定)を参照してください。
+> **この版の言語についての注記。** このフォークは、製品を 5 つの言語 — **日本語（デフォルト）、英語、韓国語、中国語、スペイン語** — で利用できるようにし、設定で選べるようにしました。ユーザー向けの出力は選択した言語に強制される一方、エージェントの内部推論プロンプトはベンチマークされた性能を保つために原語のまま維持されます。出力言語が小さなコード固定のディレクティブによってどのように強制されるかは[設定](#設定)を参照してください。
 
 ---
 
@@ -77,9 +79,9 @@ ARTEX は、**自分が所有する標的、または明示的な書面による
 
 上流の ARTEX はプロンプト・UI・ドキュメントがすべて中国語になっており、中国語を読まない人にとっては結果を読んでチームと共有するのが面倒でした。この版は次のことを目指します。
 
-- **出力をローカライズする** — エージェントが人に提示する検出結果・事実の要約・最終レポート・チャット応答を、選択した言語（デフォルトは英語。韓国語・中国語・スペイン語・日本語が選択可能）に強制します。コマンド・ペイロード・コード・URL・生ログは分析に必要なので、原形のまま残します。
+- **出力をローカライズする** — エージェントが人に提示する検出結果・事実の要約・最終レポート・チャット応答を、選択した言語（デフォルトは日本語。英語・韓国語・中国語・スペイン語も選択可能）に強制します。コマンド・ペイロード・コード・URL・生ログは分析に必要なので、原形のまま残します。
 - **性能を保つ** — エージェントの判断を駆動する内部の推論プロンプト（行動指示の本体）は翻訳**しません**。原語でベンチマークされた挙動をそのまま保ち、出力言語だけを変えることで、翻訳が持ち込む品質のブレを避けます。
-- **法的な境界を明示する** — 「許可された範囲のみ」という警告を明確に述べ、あわせてネットワーク法・プライバシー法に関する韓国固有の告知（メンテナーは韓国に拠点があります）を添えます。あなたが活動する地域の法律も同様に適用されます。
+- **法的な境界を明示する** — 「許可された範囲のみ」という警告を明確に述べ、あわせてネットワーク法・プライバシー法に関する韓国固有の告知（上流版のメンテナーは韓国に拠点があります）を添えます。あなたが活動する地域の法律も同様に適用されます。
 - **多様な LLM スタックに対応する** — LLM プロバイダをフロンティアモデルから任意の OpenAI 互換エンドポイント（国内モデルやオープンモデル）に差し替えられます。[設定](#設定)を参照してください。
 
 > この多言語版の境界と設計方針は、リポジトリの作業ノートにより詳しく記録されています。上流リポジトリとの差分(diff)を取りやすいように、オリジナルの中国語ドキュメントは [`README.zh.md`](README.zh.md) として保存してあります。
@@ -88,7 +90,7 @@ ARTEX は、**自分が所有する標的、または明示的な書面による
 
 ## スクリーンショット
 
-下の 3 つの画面は、デフォルトの英語 UI です（設定で韓国語・中国語・スペイン語・日本語に切り替え可能）。データはローカルに隔離されたサンドボックスのもので、標的はすべて架空の `acme.com` とプライベートアドレス帯です。
+下の3つの画面は、上流版の英語 UI の参考画像です。このフォークの初期表示は日本語です。データはローカルに隔離されたサンドボックスのもので、標的はすべて架空の `acme.com` とプライベートアドレス帯です。
 
 <p align="center">
   <img src="screenshots/en/dashboard.png" width="900" alt="ダッシュボードの概要"><br>
@@ -98,7 +100,7 @@ ARTEX は、**自分が所有する標的、または明示的な書面による
 <p align="center">
   <img src="screenshots/en/findings.png" width="900" alt="検出結果の一覧"><br>
   <sub><b>検出結果</b> — 深刻度・ステータス・資産・担当タスクごとに集計され、CSV にエクスポートできます。</sub><br>
-  <sub>検出結果の<b>タイトル</b>はモデルが生成するため、標的アプリを反映して英語の技術用語が現れることがあります（[モデル選択と出力言語](#モデル選択と出力言語)）。各タイトルの下の説明と UI の残りの部分は英語（デフォルト。設定で切り替え可能）です。</sub>
+  <sub>検出結果の<b>タイトル</b>はモデルが生成するため、標的アプリを反映して英語の技術用語が現れることがあります（[モデル選択と出力言語](#モデル選択と出力言語)）。画像内の説明やその他の UI は英語ですが、実際の画面は選択した表示言語に従います。</sub>
 </p>
 
 <p align="center">
@@ -114,30 +116,45 @@ ARTEX は、**自分が所有する標的、または明示的な書面による
 
 > **前提条件:** Docker と Docker Compose。データベースは **PostgreSQL** で、compose が立ち上げます。探索には **LLM**（`ANTHROPIC_API_KEY` または `OPENAI_API_KEY`。UI でも設定できます）が必要です。
 
-> **イメージ:** `docker-compose.yml` の `artex` サービスは `ghcr.io/jiwoochris/artex-global` を取得します。これは、このリポジトリがリリースタグ（`v*`）ごとに GitHub Container Registry に公開するグローバル版のイメージです。デフォルトのタグは `latest`（最新リリース）です。特定のリリースに固定するには `.env` で `ARTEX_TAG` を設定してください。上流のオリジナルイメージ `autumn27/artex` は Docker Hub から取り下げられており、もう使われていません。
+> **必要な開発ツール:** ソースからのビルドには、`go.mod` に指定された Go 1.26.3 以降、Node.js 22 以降と npm が必要です。以下は Bash の例です（Windows では WSL2 などを利用してください）。Docker のビルド対象と同じ CPU アーキテクチャの環境で実行してください。
+>
+> **このフォークの変更を反映するため、ソースからビルドします。** 通常の `docker-compose.yml` が参照する上流の配布イメージには、このフォークの変更は含まれません。以下の `docker-compose.local.yml` を重ねてローカルイメージを使用します。
 
 ```bash
-git clone https://github.com/jiwoochris/artex-global.git
-cd artex-global
-cp .env.example .env          # set POSTGRES_PASSWORD; ANTHROPIC_API_KEY is optional
-docker compose up -d          # brings up the artex image + postgres together
-# → open http://localhost:8787 (on first visit, set the admin password at /setup)
-#   /setup asks for the setup token printed in the startup log: docker compose logs artex | grep -F '[auth]'
+git clone https://github.com/mazikaru492/ARTEX-Ultra.git
+cd ARTEX-Ultra
+cp .env.example .env
+# .env の POSTGRES_PASSWORD にパスワードを設定します（ARTEX_LANG=ja は設定済み）。
+
+# フロントエンドをビルドし、Go バイナリへの埋め込み先にコピーします。
+(cd web && npm ci --include=dev && npm run build:static)
+mkdir -p server/webui/dist
+cp -a web/out/. server/webui/dist/
+
+# コンテナ用の Linux バイナリを作成します。
+mkdir -p "dist/$(go env GOARCH)"
+CGO_ENABLED=0 GOOS=linux go build -tags embedui -o "dist/$(go env GOARCH)/artex" ./cmd/artex
+
+# ローカルイメージと PostgreSQL を起動します。
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+# http://localhost:8787 を開き、初回は /setup で管理者パスワードを設定します。
+# セットアップトークンは次のコマンドで確認できます。
+docker compose -f docker-compose.yml -f docker-compose.local.yml logs artex
 ```
 
-イメージには一般的なツール（ripgrep、curl、vim、npm、nmap など）が同梱されており、compose で立ち上げると `./skills` と `./data` がホストに bind-mount され、コンテナを作り直しても残ります。
+一般的なツール（ripgrep、curl、vim、npm、nmap など）は Docker イメージに同梱されます。`./skills` と `./data` はホストにバインドマウントされ、PostgreSQL のデータは `pgdata` ボリュームに保存されます。コンテナを作り直しても、これらのデータは保持されます。
 
 ### その他のインストール方法
 
-上流はいくつかの方法を提供しています。インストールスクリプト（`./install.sh`）、プリコンパイル済みバイナリ（Releases）、ソースからの単一バイナリビルドです。コマンドと手順の全体は [`README.zh.md`](README.zh.md#安装) の「安装」（インストール）の節（中国語）にまとめてありますが、要点を以下に再掲します。
+上流にはインストールスクリプト（`./install.sh`）と配布済みバイナリがあります。ただし、これらから取得する版に、このフォークの変更が含まれるとは限りません。変更を確実に利用するには、このフォークのソースをビルドしてください。上流の手順は [`README.zh.md`](README.zh.md#安装) の「安装」（インストール）の節にあります。
 
-- **インストールスクリプト:** `./install.sh` を実行すると Docker を検出／インストールし、続いて「① すべて Docker で」または「② ローカルでコンパイルして実行」を選べます。「① すべて Docker で」は上記のクイックスタートと同じイメージ（`ghcr.io/jiwoochris/artex-global`）を取得して起動します。一方「② ローカルでコンパイルして実行」は、下記の **ソースからの単一バイナリビルド** と同じやり方で自分でビルドします。
+- **インストールスクリプト:** `./install.sh` には Docker で起動する方法とローカルでコンパイルする方法があります。Docker を選ぶと上流の配布イメージ（`ghcr.io/jiwoochris/artex-global`）を取得します。このフォークの日本語対応を利用する場合は、上記のローカルビルド手順を使ってください。
 - **ソースからの単一バイナリビルド:**
 
   ```bash
-  cd web && npm ci && npm run build:static && cd ..   # 1) static frontend build
-  rm -rf server/webui/dist && mkdir -p server/webui/dist && cp -a web/out/. server/webui/dist/   # 2) sync into the embed directory (avoids nesting on rebuild)
-  CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex   # 3) compile with the frontend embedded
+  cd web && npm ci && npm run build:static && cd ..   # 1) フロントエンドの静的ビルド
+  rm -rf server/webui/dist && mkdir -p server/webui/dist && cp -a web/out/. server/webui/dist/   # 2) 埋め込み先に同期
+  CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex   # 3) フロントエンドを埋め込んでコンパイル
   ./start.sh                                          # → http://localhost:8787
   ```
 
@@ -161,11 +178,11 @@ docker compose up -d          # brings up the artex image + postgres together
 }
 ```
 
-**LLM:** `export ANTHROPIC_API_KEY=sk-...`（または `OPENAI_API_KEY`）、あるいは UI の「LLM settings」ページで入力します。任意の環境変数: `ARTEX_LLM_PROVIDER` / `ARTEX_LLM_MODEL` / `ARTEX_LLM_BASE_URL` / `ARTEX_LLM_PROXY`。国内モデルやオープンモデルを使うには、`ARTEX_LLM_BASE_URL` を OpenAI 互換エンドポイントに向けてください。
+**LLM:** `export ANTHROPIC_API_KEY=sk-...`（または `OPENAI_API_KEY`）、あるいは UI の「システム → LLM」ページで入力します。任意の環境変数: `ARTEX_LLM_PROVIDER` / `ARTEX_LLM_MODEL` / `ARTEX_LLM_BASE_URL` / `ARTEX_LLM_PROXY`。国内モデルやオープンモデルを使うには、`ARTEX_LLM_BASE_URL` を OpenAI 互換エンドポイントに向けてください。
 
-**出力言語:** この版は、各ロールの system prompt に付加される小さなコード固定のディレクティブによって、ユーザー向けの出力を選択した言語（デフォルトは英語）に強制します（推論の本体は翻訳しません）。設定で言語を切り替えるか、`agent/prompt.go`（`langDirective`）でそのディレクティブを調整してください。
+**出力言語:** この版は、各ロールの system prompt に付加される小さなコード固定のディレクティブによって、ユーザー向けの出力を選択した言語（デフォルトは日本語）に強制します（推論の本体は翻訳しません）。通常は「システム → システム設定 → 表示言語」で切り替えてください。サーバーの起動時の既定値は `ARTEX_LANG=ja`、フロントエンドのビルド時の既定値は `NEXT_PUBLIC_LOCALE=ja` でも指定できます。いずれも、このフォークでは未指定時に日本語を使います。既存のレポートや会話をさかのぼって翻訳する機能ではありません。
 
-**並行度:** タスクごとに生成されるワーカーエージェントの数は「System settings」で調整できます（デフォルトは 3）。
+**並行度:** タスクごとに生成されるワーカーエージェントの数は「システム設定」で調整できます（デフォルトは 3）。
 
 **よく使うフラグ:** `./start.sh -addr :8787 -proxy :8788` — `-addr` はフロントエンドと API、`-proxy` はトラフィック記録プロキシのポートです。`-addr` のデフォルトは `127.0.0.1:8787`（ローカル接続のみ）です。他のマシンに提供するには `:8787` のような明示的なバインドアドレスを渡してください（下記の「初回起動時の保護」を参照）。
 
@@ -177,15 +194,15 @@ docker compose up -d          # brings up the artex image + postgres together
 - **ロールやコンテキストに依存するブレは残ります。** 乖離は言語そのものよりも、ロールと出力フォーマットに現れます。特に、worker の最終的な一文要約のような短い出力では、モデルの英語の思考連鎖がそのまま露出することがあり、`report_finding` の構造化フィールドは、標的アプリとその技術用語を反映して英語に寄ることがあります。以前の実行では、`gpt-4o` の planner の状況要約も一部のターンで原語に戻りました。タスク指示の中で「選択した言語で書く」ことを明示的に述べると、忠実度が上がります。
 - **推論モデルには潤沢な `max_tokens` を与えてください。** 別個の思考チャネルを使う推論モデルは、小さな応答トークンの予算を内部推論ですべて使い切り、ユーザー向けの最終回答を空のまま残すことがあります。ここでは言語ではなく回答そのものが消えるので、その LLM プロファイルの `max_tokens` を十分に高く設定してください。
 
-> **OpenAI 互換パスでのトークン上限の落とし穴。** `gpt-4o` のような OpenAI 系のモデルは応答トークンを 16,384 に制限しています。ところが OpenAI 互換リクエストはより大きなデフォルト出力上限（32,768）を持つため、そのままにしておくとすべての呼び出しが `400 (max_tokens is too large)` で失敗します。その場合は、**LLM settings ページでそのプロファイルの `max_tokens` を 16,384 以下に設定してください。** Anthropic 系のモデル（デフォルトの `claude-opus-4-8` を含む）は 32,768 を許容し、この落とし穴には当たりません。
+> **モデルごとの出力上限を確認してください。** 「システム → LLM」の出力上限は、使用するモデルが受け付ける範囲で指定します。現在の設定では `0` が既定値で、上限フィールドを送信せず、接続先の既定値に従います。`max_tokens is too large` などのエラーが出る場合は、値をそのモデルの上限以下に下げてください。上限の数値とフィールド名は、使用する API・モデルに合わせる必要があります。
 
 ### 初回起動時の保護（セットアップトークンとバインドアドレス）
 
-管理者アカウントは単一（`ARTEX`）で、そのパスワードは初回アクセス時に `/setup` で作成されます。まだ初期化されていないインスタンスに最初に到達した者がそれを横取りできないよう、次の保護が適用されます。
+組み込みの管理者アカウントは `ARTEX` で、そのパスワードは初回アクセス時に `/setup` で作成します。初期設定後は「システム → ユーザーとロール」で、ロールを指定したユーザーを追加できます。まだ初期化されていないインスタンスに最初に到達した者がそれを横取りできないよう、次の保護が適用されます。
 
 - **セットアップトークン。** サーバーがパスワードなしで起動すると、`[auth] … Setup token: …` という 1 行をコンソール（ログは表示言語にかかわらず常に英語で出力されます。Docker では `docker compose logs artex`）に出力します。`/setup` と `POST /api/auth/init`（`setup_token` フィールド）は、その値が一致したときにのみパスワードを作成し、誤った試行はレート制限されます。無人デプロイでは `ARTEX_SETUP_TOKEN` で固定するか、`ARTEX_ADMIN_PASSWORD`（8 文字以上）で直接パスワードを設定してください。
 - **デフォルトで 127.0.0.1 にバインドします。** `artex` の `-addr` のデフォルトも、`docker-compose.yml` でのポート公開も、ループバックインターフェースのみを開きます。他のマシンから到達するには `-addr :8787` か、`.env` の `ARTEX_BIND=0.0.0.0` を使いますが、まず初期セットアップを済ませ、下記のリバースプロキシ構成を優先してください。ループバック以外のアドレスでパスワードなしに起動すると、警告がログに出ます。
-- **パスワードを変えるとすべてのセッションが終了します。** トークンの署名鍵はパスワードのハッシュに紐づいているため、変更前（UI、`reset-password.sh`、または DB の直接編集による）に発行されたトークンは数秒以内に使えなくなります。侵害されたアカウントから復旧する際は、パスワードを変えたあと、カスタムツール・MCP・LLM・通知の設定も見直してください。
+- **パスワードを変えると、変更前のログイントークンが無効になります。** 画面から変更した場合、操作中のセッションは新しいトークンで継続します。他のブラウザーでは再ログインが必要です。侵害されたアカウントから復旧する際は、パスワードを変えたあと、カスタムツール・MCP・LLM・通知の設定も見直してください。
 - **CORS。** `/api` は、`ARTEX_CORS_ORIGINS`（カンマ区切り）に列挙されたオリジンからのクロスオリジンのブラウザ呼び出しにのみ応答します。埋め込み UI は同一オリジンなので、これは通常は空です。デフォルトでは `dev.sh` からの `next dev`（`http://localhost:5173`）のみを許可します。
 
 ### リバースプロキシでのデプロイ（HTTPS / 443 のみ公開）
@@ -198,7 +215,7 @@ SSE は長時間の接続を保持してイベントを送り続けるので、�
 
 ## システムアーキテクチャ
 
-ARTEX は **LLM マルチエージェントが駆動する自律型ペネトレーションシステム** です。PostgreSQL の上で、単一の Go バックエンド（Next.js フロントエンドを埋め込み）を使い、エージェントの能力は [`norma`](https://github.com/Autumn-27/norma) SDK が提供します。その中核にあるのは **デュアルグラフ構造** と、それを取り巻く 2 つの自律メカニズム — ワーカー間のプロセスレベルの情報交換と、planner のマルチラウンド共有 todolist です。
+ARTEX は **LLM マルチエージェントが駆動する自律型ペネトレーションシステム** です。PostgreSQL の上で、単一の Go バックエンド（Next.js フロントエンドを埋め込み）を使い、エージェントの能力は [`norma`](https://github.com/Autumn-27/norma) SDK が提供します。その中核にあるのは **デュアルグラフ構造** と、それを取り巻く 2 つの自律メカニズム — ワーカー間のプロセスレベルの情報交換と、プランナーが複数ラウンドで共有する Todo リスト です。
 
 ### 全体のレイヤー
 
@@ -251,7 +268,7 @@ flowchart TB
 - **server** — `net/http` のルーティング、JWT 認証、SSE を扱います。`Manager` がタスク・エンジン・DB ストアのライフサイクルを所有します。
 - **engine** — タスクごとに 1 つの `plannerLoop` と N 個の worker goroutine を走らせ、intent の割り当て・タイムアウト・一時停止・ドレインを扱います。
 - **agent** — goals / planner / worker / mainagent に分かれます。`ToolSet` がデュアルグラフを LLM のツールとして公開します。
-- **db** — デュアルグラフを PostgreSQL（pgx）に保存します。`go:embed` で埋め込まれたスキーマが、起動のたびにべき等にテーブルを作成します。
+- **db** — デュアルグラフを PostgreSQL（pgx）に保存します。`go:embed` で埋め込まれたスキーマが、起動のたびに冪等にテーブルを作成します。
 - **support** — 記録型 MITM プロキシ、承認ゲート、非同期エンリッチ、そして MCP / skills / memory / report。
 
 ### デュアルグラフ：探索グラフ + 資産グラフ
@@ -290,7 +307,7 @@ flowchart LR
   FD -. anchor .-> EP
 ```
 
-> ロールの分担: **planner** は探索グラフの状態を読んで目標を判断し、まだカバーされていない新しい方向があるときにのみ **intent** をフロンティアに発行します。**worker** は **単一の intent** を取り、実際のツールで実行し、新しい資産/事実/検出結果を両方のグラフに書き込んでから停止します。資産グラフは共有された真実、探索グラフはタスクごとの進捗チェーンです。
+> ロールの分担: **planner** は探索グラフの状態を読んで目標を判断し、まだカバーされていない新しい方向があるときにのみ **intent** をフロンティアに発行します。**worker** は **単一の intent** を取り、実際のツールで実行し、新しい資産/事実/検出結果を両方のグラフに書き込んでから停止します。資産グラフは共有する基準データ、探索グラフはタスクごとの進捗を記録するものです。
 
 ### エンジンと intent のライフサイクル（閉じた探索ループ）
 
@@ -299,24 +316,24 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   autonumber
-  participant EV as graph-change debounce
+  participant EV as 変更通知の集約
   participant P as planner
-  participant FR as frontier intent queue
+  participant FR as インテント待機キュー
   participant W as worker
-  participant PX as recording proxy
-  participant DB as dual graph + activity
+  participant PX as 記録プロキシ
+  participant DB as グラフと実行履歴
 
-  EV-->>P: wake
-  P->>DB: read state (graph_overview prefetch + coverage/scope)
-  P->>FR: assign 0..N intents (with asset_ids)
-  Note over P,FR: most wakes assign 0 — if there is no new direction, it ends
-  W->>FR: claimNext to receive one intent
-  W->>DB: fetch the intent's asset_ids source assets as initial info
-  W->>PX: execute real tools (Kali / Bash / HTTP)
-  PX-->>W: response (full process recorded + CA verification)
-  W->>DB: record fact / asset / finding + step-by-step activity
-  DB-->>EV: graph changed
-  EV-->>P: wake again (closed loop)
+  EV-->>P: 実行を通知
+  P->>DB: 状態を取得（概要・カバレッジ・スコープ）
+  P->>FR: インテントを0～N件追加（asset_ids 付き）
+  Note over P,FR: 新しい方向がなければ追加せず終了
+  W->>FR: claimNext でインテントを1件取得
+  W->>DB: asset_ids に対応する資産を初期情報として取得
+  W->>PX: ツールを実行（Kali / Bash / HTTP）
+  PX-->>W: 応答（全過程を記録・CA 検証）
+  W->>DB: 事実・資産・脆弱性とステップごとの履歴を記録
+  DB-->>EV: グラフの変更を通知
+  EV-->>P: 再実行を通知（ループを継続）
 ```
 
 ### ワーカー間のプロセスレベルの情報交換
@@ -330,34 +347,34 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-  WA["worker A (intent #12)"] -->|"per-step activity"| ACT[("exploration graph · activity process store")]
-  WB["worker B (intent #34)"] -->|"per-step activity"| ACT
+  WA["worker A (intent #12)"] -->|"ステップごとの実行履歴"| ACT[("探索グラフ・実行履歴ストア")]
+  WB["worker B (intent #34)"] -->|"ステップごとの実行履歴"| ACT
   WC["worker C (intent #56)"] ==>|"① search_all_worker_traces(q)"| ACT
-  ACT ==>|"② hits in A/B's steps (self excluded)"| WC
+  ACT ==>|"② A/B の一致したステップ（自分を除く）"| WC
   WC ==>|"③ get_worker_trace(intent_id, step_ids)"| ACT
-  ACT ==>|"④ return full process content"| WC
+  ACT ==>|"④ 実行履歴の全内容を返す"| WC
 ```
 
-### planner のマルチラウンド共有 todolist → 安定した攻撃チェーン
+### プランナーが複数ラウンドで共有する Todo リスト → 安定した攻撃チェーン
 
-現実の攻撃チェーンは、しばしば互いに依存する手順の順序付けられた連なりです（例: 注入点を見つける → 認証情報を得る → 横展開 → 権限昇格）。それらを一度にすべて並列で発行すると、絡み合ってしまいます。そこで planner は、**タスクごとに永続化され、起床をまたいで共有されるプランニング todolist** を保持します。
+現実の攻撃チェーンは、しばしば互いに依存する手順の順序付けられた連なりです（例: 注入点を見つける → 認証情報を得る → 横展開 → 権限昇格）。それらを一度にすべて並列で発行すると、絡み合ってしまいます。そこで planner は、**タスクごとに永続化され、実行ラウンドをまたいで共有されるプランニング todolist** を保持します。
 
-- planner はイベント駆動なので、グラフが変わるたびに起床しますが、**各起床は新しいセッション** です。共有 todolist は直列の攻撃チェーンを **一度** 記録し、その後のラウンドでは、依存関係の順に **一手ずつ** intent を割り当てます（チェーン全体を単一のラウンドで前倒しに展開することはしません）。
+- planner はイベント駆動なので、グラフが変わるたびに実行されますが、**各ラウンドは新しいセッション** です。共有 todolist は直列の攻撃チェーンを **一度** 記録し、その後のラウンドでは、依存関係の順に **一手ずつ** intent を割り当てます（チェーン全体を単一のラウンドで前倒しに展開することはしません）。
 - 各ラウンドでは、前提条件が完了し、依存する fact がすでに存在する次の手順にのみ intent を割り当て、進みながらリストを更新します（fact が満たされた手順を完了としてマークします）。
 
 ```mermaid
 flowchart TB
-  subgraph TODO["shared todolist (persists per task · resident across wakes)"]
+  subgraph TODO["共有 Todo リスト（タスクごとに保存・ラウンド間で維持）"]
     direction LR
-    T1["1 injection point　[done]"]
-    T2["2 obtain credentials　[in progress]"]
-    T3["3 lateral movement　[awaiting prereq]"]
-    T4["4 privilege escalation　[awaiting prereq]"]
-    T1 -. prereq satisfied .-> T2 -.-> T3 -.-> T4
+    T1["1 注入点の確認［完了］"]
+    T2["2 認証情報の取得［進行中］"]
+    T3["3 横展開［前提条件待ち］"]
+    T4["4 権限昇格［前提条件待ち］"]
+    T1 -. 前提条件を達成 .-> T2 -.-> T3 -.-> T4
   end
-  R1["round 1 wake　dispatch intent ①"] --> T1
-  R2["round 2 (① yields fact)　dispatch intent ②"] --> T2
-  R3["round 3 (② yields fact)　dispatch intent ③"] --> T3
+  R1["ラウンド1：インテント①を割り当て"] --> T1
+  R2["ラウンド2：①の結果を受けて②を割り当て"] --> T2
+  R3["ラウンド3：②の結果を受けて③を割り当て"] --> T3
 ```
 
 これにより、「イベント駆動 + ステートレスなセッション」という環境でも、重複せず順序を乱さずに、攻撃チェーンが確実に進みます。これが、ARTEX が多段の攻撃チェーンを自律的に完遂する仕組みの中核です。
@@ -376,8 +393,8 @@ flowchart TB
   - 侵害指標と勧告のための韓国の公的チャネル（KISA、FSI、PIPC）と、韓国法上の報告義務
 - **[デプロイ可能な検知ルール (detections/)](detections/)** — ガイドの指紋検知を、すぐ使えるルールとして同梱したもの: ホスト/ログ/SIEM 層は [Sigma](https://sigmahq.io) ルール（atomic + correlation。Splunk や Elasticsearch などへは `sigma convert` を使用）として、ネットワーク層は enrich プローバと norma SDK の WebFetch の User-Agent を狙った [Suricata](https://suricata.io) ルールとして提供します。
   - **[ATT&CK カバレッジレイヤー (detections/attack/)](detections/attack/)**: 上記のルールを、それらがタグ付けするテクニックにマッピングした [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) レイヤー（JSON）です。各ルールがどの攻撃挙動を捉えるかを一目で見られます。どのテクニックもルールの `attack.*` タグだけに由来し、推測で足したものは一切ありません。
-  - **[機械可読の指標リスト (detections/indicators/)](detections/indicators/)**: ARTEX 自身が発する固有の指紋を、1 つの CSV（`artex_indicators.csv`）にまとめ、さらにすぐにインポートできる MISP イベント（`artex_indicators.misp.json`）としても提供します。SIEM のルックアップテーブルや脅威インテリジェンスプラットフォーム（MISP、または MISP 形式を取り込める任意のもの）に、侵害指標（IoC）としてそのまま投入できます。どの値もリポジトリのソースで検証した文字列であり、各行は由来のファイルと検知ルールを携えています。
-  - **[ホストトリアージスクリプト (detections/triage/)](detections/triage/)**: SIEM もネットワークセンサーもない、疑わしい単一ホストのシェルの前に立つ対応者のための、読み取り専用スクリプト [`artex_host_triage.py`](detections/triage/artex_host_triage.py) です。上記のルールと同じ指紋を確認し、さらに — そのマシン上で — 指標 CSV が意図的に Sigma ルールなしで携える 3 つのホスト/DB 指標（サーバーのリッスンポート、記録プロキシのエンドポイント、PostgreSQL の探索スキーマ）も確認します。これらはログでもネットワークでも観察できないためです。標準ライブラリだけで動き、インストールするものは何もありません。どの検出結果もトリアージの手がかりであり、その指標行と同じ但し書きを携え、それ自体で帰属を断定するものではありません。
+  - **[機械可読の指標リスト (detections/indicators/)](detections/indicators/)**: ARTEX 自身が発する固有の指紋を、1 つの CSV（`artex_indicators.csv`）にまとめ、さらにすぐにインポートできる MISP イベント（`artex_indicators.misp.json`）としても提供します。SIEM のルックアップテーブルや脅威インテリジェンスプラットフォーム（MISP、または MISP 形式を取り込める任意のもの）に、侵害指標（IoC）としてそのまま投入できます。どの値もリポジトリのソースで検証した文字列であり、各行には出典のファイルと検知ルールが記載されています。
+  - **[ホストトリアージスクリプト (detections/triage/)](detections/triage/)**: SIEM もネットワークセンサーもない、疑わしい単一ホストのシェルの前に立つ対応者のための、読み取り専用スクリプト [`artex_host_triage.py`](detections/triage/artex_host_triage.py) です。上記のルールと同じ指紋を確認し、さらに — そのマシン上で — 指標 CSV が意図的に Sigma ルールなしで携える 3 つのホスト/DB 指標（サーバーのリッスンポート、記録プロキシのエンドポイント、PostgreSQL の探索スキーマ）も確認します。これらはログでもネットワークでも観察できないためです。標準ライブラリだけで動き、インストールするものは何もありません。どの検出結果もトリアージの手がかりであり、その指標行と同じ注意事項が付き、それ自体で帰属を断定するものではありません。
   - 上記のルール・レイヤー・指標、そしてホストトリアージスクリプトのセルフテストは、すべてリポジトリのテスト（[detections/tests/](detections/tests/)）で再実行・検証されます。実行できない検知ルールは主張にすぎません。
 
 > この資料は継続的に拡充しています。追加の検知ルールやハードニング項目は issue で提案してください。ルールを直接送る場合は、[コントリビューションガイドの「Contributing detection rules and detection tests」の節](CONTRIBUTING.en.md#contributing-detection-rules-and-detection-tests)の取り決めに従ってください（どの指標も観察可能な事実に根拠を置き、限界を述べ、静的検証を通し、再現可能なテストを含めること）。
@@ -389,7 +406,7 @@ flowchart TB
 ローカルでの開発とテスト:
 
 ```bash
-./dev.sh    # backend (:8787) + traffic proxy (:8788) + frontend next dev (:5173) → http://localhost:5173
+./dev.sh    # バックエンド (:8787) + 記録プロキシ (:8788) + フロントエンド (:5173) → http://localhost:5173
 ```
 
 - バックエンド: `go run ./cmd/artex`（`-tags embedui` がないとフロントエンドは埋め込まれません）

@@ -3487,7 +3487,7 @@
         "label": "로컬 모델 게이트웨이",
         "hint": "감지된 로컬 라우터를 고르거나, 아래에 OpenAI/Anthropic 호환 주소를 직접 입력하세요.",
         "detected": "감지됨 · 모델 {n}개",
-        "customHint": "초록색은 루프백 포트가 응답했다는 뜻입니다. CC Switch/CCR은 자체 키가 필요할 수 있고, Magpie는 model에 group/<id>를 씁니다.",
+        "customHint": "초록색은 루프백 포트가 응답했다는 뜻입니다. CC Switch/CCR은 자체 키가 필요할 수 있고, Magpie는 model에 group/'<id>'를 씁니다.",
         "loadFailed": "게이트웨이 검색 실패: {msg}"
       }
     },
@@ -4179,5 +4179,8 @@
     "time": "시각",
     "empty": "아직 기록된 판정이 없습니다.",
     "saved": "실행 정책을 저장했습니다."
+  },
+  "dateRangePicker": {
+    "selectDate": "날짜 선택"
   }
 }

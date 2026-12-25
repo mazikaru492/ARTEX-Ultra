@@ -43,13 +43,13 @@ func TestTrMsgSwitchesLanguage(t *testing.T) {
 	}
 
 	// en/zh/es → a translated, non-empty string. en and es must carry no Hangul.
-	for _, lang := range []string{"en", "zh", "es"} {
+	for _, lang := range []string{"en", "zh", "es", "ja"} {
 		config.CurrentLanguage = func() string { return lang }
 		got := trMsg(koMsg)
 		if got == "" || got == koMsg {
 			t.Fatalf("%s: trMsg must translate away from the Korean source, got %q", lang, got)
 		}
-		if (lang == "en" || lang == "es") && hasHangul(got) {
+		if (lang == "en" || lang == "es" || lang == "ja") && hasHangul(got) {
 			t.Fatalf("%s: translation must not contain Hangul, got %q", lang, got)
 		}
 	}

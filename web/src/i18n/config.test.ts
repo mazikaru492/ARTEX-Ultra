@@ -8,6 +8,7 @@ describe("i18n config", () => {
     expect(Object.keys(LOCALE_LABELS).sort()).toEqual([...LOCALES].sort());
     expect(LOCALE_LABELS.ko).toBe("한국어");
     expect(LOCALE_LABELS.ja).toBe("日本語");
+    expect(DEFAULT_LOCALE).toBe("ja");
   });
 
   it("isLocale narrows known locale strings only", () => {

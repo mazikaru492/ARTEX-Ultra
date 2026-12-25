@@ -14,7 +14,7 @@
 
 <br>
 
-한국어 · [中文](README.zh.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md)
+한국어 · [中文](README.zh.md) · [English](README.en.md) · [Español](README.es.md) · [日本語](README.ja.md)
 
 <sub>
 
